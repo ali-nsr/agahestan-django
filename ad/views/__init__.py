@@ -3,11 +3,9 @@ from .ad_edit import *
 from .category_list import *
 from .ad_detail import *
 from .choose_category import *
-from .cities_ads import *
-from .city_ads import *
 from .index import *
 from .cities_by_province import *
 from .neighborhoods_by_city import *
 from .city_select import *
-from .search import *
 from .analytics import *
+from .search import *

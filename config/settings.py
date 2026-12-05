@@ -11,7 +11,7 @@ if DEBUG:
     ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 else:
     ALLOWED_HOSTS = ['agahestan.com', 'https://agahestan.com']
-    CSRF_TRUSTED_ORIGINS = ['https://agahestan.com', 'https://agahestan.com']
+    CSRF_TRUSTED_ORIGINS = ['https://agahestan.com']
 
 INSTALLED_APPS = [
     'daphne',  # async server

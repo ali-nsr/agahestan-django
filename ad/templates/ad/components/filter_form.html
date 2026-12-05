@@ -3,9 +3,12 @@
 {% if cat_fields %}
     <form method="get" action="{{ request.path }}">
 
-        {% if selected_cities and not city %}
-            <input type="hidden" name="cities" value="{{ selected_cities|join:',' }}">
-        {% endif %}
+{#        {% if selected_cities and not city %}#}
+{#            <input type="hidden" name="cities" value="{{ selected_cities|join:',' }}">#}
+{#        {% endif %}#}
+    {% if selected_cities|length > 1 %}
+    <input type="hidden" name="cities" value="{{ selected_cities|join:',' }}">
+  {% endif %}
 
         {% for field in cat_fields %}
             <div class="cf-item">

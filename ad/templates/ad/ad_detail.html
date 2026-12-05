@@ -732,7 +732,15 @@
                                                     {% endfor %}
                                                 </div>
                                             {% else %}
-                                                <div class="attr-item-value">{{ attr.value }}</div>
+                                                <div class="attr-item-value">
+                                                    {% if attr.value == 'True' %}
+                                                        <i class="fas fa-check"></i>
+                                                    {% elif attr.value == 'False' %}
+                                                        <i class="fas fa-xmark"></i>
+                                                    {% else %}
+                                                        {{ attr.value }}
+                                                    {% endif %}
+                                                </div>
                                             {% endif %}
                                         </div>
                                     </div>
@@ -795,11 +803,12 @@
                     <!-- Contact Card -->
                     <div class="contact-card">
                         <div class="seller-info">
-                            <div class="seller-avatar">
-                                {{ ad.user.get_full_name|default:ad.user.phone|first|upper }}
+                            <div class="seller-avatar" dir="ltr" style="unicode-bidi: isolate;">
+                                {{ ad.user.get_full_name|default:ad.user.phone|first|upper|mask_phone }}
                             </div>
                             <div>
-                                <div class="seller-name">{{ ad.user.get_full_name|default:ad.user.phone }}</div>
+                                <div class="seller-name" dir="ltr"
+                                     style="unicode-bidi: isolate;">{{ ad.user.get_full_name|default:ad.user.phone|mask_phone }}</div>
                                 <div class="seller-role">
                                     <i class="fas fa-user-circle"></i> کاربر آگهی‌دهنده
                                 </div>

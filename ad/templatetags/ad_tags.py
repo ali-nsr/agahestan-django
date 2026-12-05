@@ -43,3 +43,57 @@ def get_item(dictionary, key):
     if not dictionary:
         return ''
     return dictionary.get(key, '')
+
+@register.filter
+def mask_phone(value):
+    """
+    09121231234  →  0912***1234
+    +989121231234 →  +989***1234 (یا هر فرمتی)
+    """
+    if not value:
+        return ""
+    phone = str(value).strip()
+    # اگه طول کافی نداره، همونو برگردون
+    if len(phone) < 8:
+        return phone
+    # ۴ رقم اول + *** + ۴ رقم آخر
+    return f"{phone[:4]}***{phone[-4:]}"
+
+
+
+
+from urllib.parse import urlencode
+from django.urls import reverse
+
+
+def build_url(cities=None, category_slug=None, params=None):
+    """cities: لیست slug، params: dict فیلترها (بدون cities و page)."""
+    cities = list(cities or [])
+    params = {k: v for k, v in (params or {}).items()
+              if v not in ('', None) and k not in ('cities', 'page')}
+
+    if len(cities) == 1:
+        if category_slug:
+            url = reverse('ad:city-category-landing',
+                          kwargs={'city_slug': cities[0], 'category_slug': category_slug})
+        else:
+            url = reverse('ad:city-landing', kwargs={'city_slug': cities[0]})
+    else:
+        if category_slug:
+            url = reverse('ad:iran-category-landing', kwargs={'category_slug': category_slug})
+        else:
+            url = reverse('ad:iran-landing')
+        if len(cities) > 1:
+            params = {'cities': ','.join(cities), **params}
+
+    return f'{url}?{urlencode(params)}' if params else url
+
+
+@register.simple_tag(takes_context=True)
+def cat_url(context, category_slug=None, keep_filters=False):
+    cities = context.get('selected_cities') or []
+    params = {}
+    if keep_filters:
+        request = context['request']
+        params = {k: v for k, v in request.GET.items()}
+    return build_url(cities, category_slug, params)

@@ -370,6 +370,77 @@
         })();
     </script>
 {% endif %}
+
+
+
+<script>
+(function () {
+    const form = document.getElementById('ad-search-form');
+    const list = document.getElementById('ad-list');
+    if (!form || !list) return;
+
+    const input = form.querySelector('input[name="q"]');
+    let timer = null;
+    let ctrl = null;
+
+    function buildUrl() {
+        const url = new URL(form.action, window.location.origin);
+        const q = input.value.trim();
+        const cities = form.querySelector('input[name="cities"]');
+        if (q) url.searchParams.set('q', q);
+        if (cities) url.searchParams.set('cities', cities.value);
+        return url;
+    }
+
+    async function search() {
+        const url = buildUrl();
+        if (ctrl) ctrl.abort();
+        ctrl = new AbortController();
+        list.style.opacity = '.5';
+
+        try {
+            const res = await fetch(url, {
+                headers: {'X-Requested-With': 'XMLHttpRequest'},
+                signal: ctrl.signal
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+
+            list.innerHTML = await res.text();
+
+            // آدرس صفحه را با q به‌روز کن؛ شهر و فیلترهای دیگر حفظ می‌شوند
+            const current = new URL(window.location.href);
+            if (input.value.trim()) current.searchParams.set('q', input.value.trim());
+            else current.searchParams.delete('q');
+            current.searchParams.delete('page');
+            history.replaceState(null, '', current);
+
+            document.dispatchEvent(new CustomEvent('ads:replaced', {
+                detail: {
+                    hasNext: res.headers.get('X-Has-Next') === '1',
+                    total: res.headers.get('X-Total-Count')
+                }
+            }));
+        } catch (e) {
+            if (e.name !== 'AbortError') console.error(e);
+        } finally {
+            list.style.opacity = '';
+        }
+    }
+
+    input.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(search, 400);
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearTimeout(timer);
+        search();
+    });
+})();
+</script>
+
+
 </body>
 
 </html>

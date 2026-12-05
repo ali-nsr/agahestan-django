@@ -1,0 +1,321 @@
+<section class="space">
+    <div class="container">
+
+        {#        <div class="row justify-content-center">#}
+        {#            <div class="col-12">#}
+        {#                <div class="sec_title position-relative text-center mb-5">#}
+        {#                    <h6 class="text-muted mb-0">آگهی های جدید</h6>#}
+        {#                    <h4 class="ft-bold">آگهی های تایید شده <span class="theme-cl"> امروز</span></h4>#}
+        {#                </div>#}
+        {#            </div>#}
+        {#        </div>#}
+
+        <div class="row g-3 justify-content-center" id="ad-list"
+             data-next-page="{% if page_obj.has_next %}{{ page_obj.next_page_number }}{% endif %}">
+
+            {% include 'ad/components/ad_list_items.html' %}
+
+            {% if not ads %}
+                <div class="col-12">
+                    <div class="ad-list-empty">
+                        <i class="fas fa-search"></i>
+                        <h4>آگهی‌ای یافت نشد</h4>
+                        <p>فیلترها را تغییر دهید یا بعداً دوباره سر بزنید.</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        {% if page_obj.has_next %}
+            <div id="ad-sentinel" style="height:1px"></div>
+
+            <div id="ad-error" class="ad-state" hidden>
+                <i class="fas fa-wifi"></i>
+                <p>دریافت آگهی‌ها با مشکل مواجه شد.</p>
+                <button type="button" id="ad-retry" class="btn btn-sm btn-outline-secondary">تلاش مجدد</button>
+            </div>
+
+            <noscript>
+                <div class="text-center py-3">
+                    <a href="?page={{ page_obj.next_page_number }}" class="btn btn-outline-secondary">صفحه بعد</a>
+                </div>
+            </noscript>
+        {% endif %}
+
+        <div id="ad-end" class="ad-state" hidden>
+            <i class="fas fa-check-circle"></i>
+            <p>همه آگهی‌ها را دیدید</p>
+        </div>
+
+    </div>
+</section>
+
+<button type="button" id="ad-top" class="ad-top" aria-label="بازگشت به بالا" hidden>
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<style>
+    /* کارت‌های جدید */
+    .ad-fade {
+        animation: adFade .45s ease both;
+        animation-delay: calc(var(--i, 0) * 50ms);
+    }
+
+    @keyframes adFade {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    /* اسکلت */
+    .ad-skel {
+        background: #fff;
+        border: 1px solid #eef0f3;
+        border-radius: 12px;
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .ad-skel-img {
+        height: 200px;
+    }
+
+    .ad-skel-body {
+        padding: 14px;
+    }
+
+    .ad-skel-line {
+        height: 12px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+    }
+
+    .ad-skel-line.w-75 {
+        width: 75%;
+    }
+
+    .ad-skel-line.w-40 {
+        width: 40%;
+        margin-bottom: 0;
+    }
+
+    .ad-skel-img,
+    .ad-skel-line {
+        background: linear-gradient(90deg, #f1f3f5 25%, #e6e9ed 37%, #f1f3f5 63%);
+        background-size: 400% 100%;
+        animation: adShimmer 1.4s ease infinite;
+    }
+
+    @keyframes adShimmer {
+        0% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0 50%;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .ad-skel {
+            display: flex;
+        }
+
+        .ad-skel-img {
+            width: 130px;
+            height: 130px;
+            flex-shrink: 0;
+        }
+
+        .ad-skel-body {
+            flex: 1;
+        }
+    }
+
+    /* پیام‌های پایین لیست */
+    .ad-state {
+        text-align: center;
+        color: #8a94a3;
+        padding: 28px 0 8px;
+    }
+
+    .ad-state i {
+        font-size: 24px;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .ad-state p {
+        margin-bottom: 10px;
+    }
+
+    #ad-end i {
+        color: #22b573;
+    }
+
+    /* بازگشت به بالا */
+    .ad-top {
+        position: fixed;
+        left: 18px;
+        bottom: 22px;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        background: #1f2937;
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+        cursor: pointer;
+        z-index: 999;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity .25s, transform .25s;
+    }
+
+    .ad-top.show {
+        opacity: 1;
+        transform: none;
+    }
+
+    .ad-top:hover {
+        background: #111827;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ad-fade, .ad-skel-img, .ad-skel-line {
+            animation: none;
+        }
+
+        .ad-top {
+            transition: none;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        const list = document.getElementById('ad-list');
+        const sentinel = document.getElementById('ad-sentinel');
+        const errorBox = document.getElementById('ad-error');
+        const retryBtn = document.getElementById('ad-retry');
+        const endBox = document.getElementById('ad-end');
+        const topBtn = document.getElementById('ad-top');
+
+        // ── دکمه بازگشت به بالا ──
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                const show = window.scrollY > 800;
+                topBtn.hidden = false;
+                topBtn.classList.toggle('show', show);
+                ticking = false;
+            });
+        }, {passive: true});
+        topBtn.addEventListener('click', () =>
+            window.scrollTo({top: 0, behavior: 'smooth'}));
+
+        if (!list || !sentinel) return;
+
+        let nextPage = list.dataset.nextPage;
+        let loading = false;
+        let loadedMore = false;
+
+        // ── اسکلت ──
+        const SKELETON_COUNT = 4;
+
+        function addSkeletons() {
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < SKELETON_COUNT; i++) {
+                const col = document.createElement('div');
+                col.className = 'col-xl-3 col-lg-4 col-md-6 col-12 ad-skel-col';
+                col.innerHTML =
+                    '<div class="ad-skel">' +
+                    '<div class="ad-skel-img"></div>' +
+                    '<div class="ad-skel-body">' +
+                    '<div class="ad-skel-line"></div>' +
+                    '<div class="ad-skel-line w-75"></div>' +
+                    '<div class="ad-skel-line w-40"></div>' +
+                    '</div>' +
+                    '</div>';
+                frag.appendChild(col);
+            }
+            list.appendChild(frag);
+        }
+
+        function removeSkeletons() {
+            list.querySelectorAll('.ad-skel-col').forEach(el => el.remove());
+        }
+
+        function finish() {
+            observer.disconnect();
+            sentinel.remove();
+            errorBox.hidden = true;
+            if (loadedMore) endBox.hidden = false;
+        }
+
+        async function loadMore() {
+            if (loading || !nextPage) return;
+            loading = true;
+            errorBox.hidden = true;
+            addSkeletons();
+
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('page', nextPage);
+
+                const res = await fetch(url, {
+                    headers: {'X-Requested-With': 'XMLHttpRequest'}
+                });
+                if (!res.ok) throw new Error(res.status);
+
+                const tmp = document.createElement('div');
+                tmp.innerHTML = await res.text();
+
+                removeSkeletons();
+                Array.from(tmp.children).forEach((el, i) => {
+                    el.classList.add('ad-fade');
+                    el.style.setProperty('--i', i);
+                });
+                list.append(...tmp.children);
+
+                loadedMore = true;
+                nextPage = res.headers.get('X-Has-Next') === '1'
+                    ? String(Number(nextPage) + 1) : '';
+            } catch (e) {
+                console.error(e);
+                removeSkeletons();
+                errorBox.hidden = false;
+                loading = false;
+                observer.disconnect();   // تا کاربر دکمه را بزند
+                return;
+            }
+
+            loading = false;
+            if (!nextPage) {
+                finish();
+            } else {
+                // اگر sentinel هنوز در دید است، صفحه بعد هم لود شود
+                observer.unobserve(sentinel);
+                observer.observe(sentinel);
+            }
+        }
+
+        retryBtn.addEventListener('click', () => {
+            errorBox.hidden = true;
+            observer.observe(sentinel);
+            loadMore();
+        });
+
+        const observer = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) loadMore();
+        }, {rootMargin: '700px 0px'});
+
+        observer.observe(sentinel);
+    })();
+</script>

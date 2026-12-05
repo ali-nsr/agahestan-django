@@ -348,96 +348,174 @@
             font-weight: 700;
         }
 
-        .pagination .page-link {
-            border-radius: 8px !important;
-            margin: 0 2px;
-            color: #475569;
-            border-color: #e2e8f0;
-            font-size: 13px;
-        }
-
-        .pagination .page-link:hover {
-            color: #f41b3b;
-            border-color: #f41b3b;
-        }
-
-        .pagination .page-item.active .page-link {
-            color: #fff;
-        }
-
-
         /* ─── نوار اسکرول افقی برای دسته‌بندی‌ها ─── */
-.Goodup-all-drp {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 4px 4px 10px;
-    scroll-behavior: smooth;
-    scrollbar-width: thin;
-    scrollbar-color: #cbd5e1 transparent;
-    -webkit-overflow-scrolling: touch;
-    flex-wrap: nowrap;
-}
+        .Goodup-all-drp {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 4px 4px 10px;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+            -webkit-overflow-scrolling: touch;
+            flex-wrap: nowrap;
+        }
 
-.Goodup-all-drp::-webkit-scrollbar {
-    height: 6px;
-}
+        .Goodup-all-drp::-webkit-scrollbar {
+            height: 6px;
+        }
 
-.Goodup-all-drp::-webkit-scrollbar-track {
-    background: transparent;
-}
+        .Goodup-all-drp::-webkit-scrollbar-track {
+            background: transparent;
+        }
 
-.Goodup-all-drp::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 3px;
-}
+        .Goodup-all-drp::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
 
-.Goodup-all-drp::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
-}
+        .Goodup-all-drp::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
 
-.Goodup-all-drp > .Goodup-single-drp {
-    flex-shrink: 0;
-}
+        .Goodup-all-drp > .Goodup-single-drp {
+            flex-shrink: 0;
+        }
 
-.Goodup-all-drp .btn {
-    white-space: nowrap;
-}
+        .Goodup-all-drp .btn {
+            white-space: nowrap;
+        }
 
-/* ─── سایه‌های نرم کنار نوار (نشون می‌ده اسکرول هست) ─── */
-.cats-filters {
-    position: relative;
-}
+        /* ─── سایه‌های نرم کنار نوار (نشون می‌ده اسکرول هست) ─── */
+        .cats-filters {
+            position: relative;
+        }
 
-.cats-filters::before,
-.cats-filters::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 20px;
-    width: 40px;
-    pointer-events: none;
-    z-index: 2;
-}
+        .cats-filters::before,
+        .cats-filters::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 20px;
+            width: 40px;
+            pointer-events: none;
+            z-index: 2;
+        }
 
-.cats-filters::before {
-    right: 0;
-    background: linear-gradient(to left, #fff 0%, transparent 100%);
-}
+        .cats-filters::before {
+            right: 0;
+            background: linear-gradient(to left, #fff 0%, transparent 100%);
+        }
 
-.cats-filters::after {
-    left: 0;
-    background: linear-gradient(to right, #fff 0%, transparent 100%);
-}
+        .cats-filters::after {
+            left: 0;
+            background: linear-gradient(to right, #fff 0%, transparent 100%);
+        }
 
-@media (max-width: 768px) {
-    .cats-filters::before,
-    .cats-filters::after {
-        width: 24px;
-    }
+        @media (max-width: 768px) {
+            .cats-filters::before,
+            .cats-filters::after {
+                width: 24px;
+            }
+        }
+
+        /* ─── اسکرول بی‌نهایت ─── */
+        .ad-fade {
+            animation: adFade .45s ease both;
+            animation-delay: calc(var(--i, 0) * 50ms);
+        }
+
+        @keyframes adFade {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        .ad-skel {
+            background: #fff;
+            border: 1px solid #eef0f3;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .ad-skel-img { height: 200px; }
+        .ad-skel-body { padding: 14px; }
+        .ad-skel-line { height: 12px; border-radius: 6px; margin-bottom: 10px; }
+        .ad-skel-line.w-75 { width: 75%; }
+        .ad-skel-line.w-40 { width: 40%; margin-bottom: 0; }
+
+        .ad-skel-img,
+        .ad-skel-line {
+            background: linear-gradient(90deg, #f1f3f5 25%, #e6e9ed 37%, #f1f3f5 63%);
+            background-size: 400% 100%;
+            animation: adShimmer 1.4s ease infinite;
+        }
+
+        @keyframes adShimmer {
+            0%   { background-position: 100% 50%; }
+            100% { background-position: 0 50%; }
+        }
+
+        @media (max-width: 575.98px) {
+            .ad-skel { display: flex; }
+            .ad-skel-img { width: 130px; height: 130px; flex-shrink: 0; }
+            .ad-skel-body { flex: 1; }
+        }
+
+        .ad-state {
+            text-align: center;
+            color: #8a94a3;
+            padding: 28px 0 8px;
+        }
+
+        .ad-state i { font-size: 24px; margin-bottom: 8px; display: block; }
+        .ad-state p { margin-bottom: 10px; }
+        #ad-end i { color: #22b573; }
+
+        .ad-top {
+            position: fixed;
+            left: 18px;
+            bottom: 22px;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 50%;
+            background: #1f2937;
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity .25s, transform .25s;
+        }
+
+        .ad-top.show { opacity: 1; transform: none; }
+        .ad-top:hover { background: #111827; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ad-fade, .ad-skel-img, .ad-skel-line { animation: none; }
+            .ad-top { transition: none; }
+        }
+    </style>
+
+    <style>
+    .cat-dd-menu {
+    position: fixed; z-index: 2000;
+    min-width: 200px; max-height: 60vh; overflow-y: auto;
+    margin: 0; padding: 6px; list-style: none;
+    background: #fff; border: 1px solid #e2e8f0;
+    border-radius: 12px; box-shadow: 0 10px 28px rgba(15,23,42,.15);
 }
+.cat-dd-menu[hidden] { display: none; }
+.cat-dd-menu a {
+    display: block; padding: 9px 12px; border-radius: 8px;
+    font-size: 13px; color: #334155; text-decoration: none;
+}
+.cat-dd-menu a:hover { background: #fff1f3; color: #f41b3b; }
+
     </style>
 {% endblock %}
 
@@ -449,94 +527,96 @@
                 <div class="col-12">
                     <div class="Goodup-all-drp">
 
-    <div class="Goodup-single-drp small">
-        <div class="btn-group">
-            <a href="{% url 'ad:iran-landing' %}" class="btn bg-dark text-light">همه</a>
-        </div>
-    </div>
+                        {% cat_url as all_url %}
+                        <div class="Goodup-single-drp small"><div class="btn-group">
+                            <a href="{{ all_url }}" class="btn bg-dark text-light">همه</a>
+                        </div></div>
 
-    {% if category %}
-        {% if category.children.all %}
-            {# ─── دسته فرزند داره → فرزندان رو نشون بده ─── #}
-            {% if category.parent %}
-                <div class="Goodup-single-drp small">
-                    <div class="btn-group">
-                        <a href="{% url 'ad:iran-category-landing' category_slug=category.parent.slug %}"
-                           class="btn btn-secondary">
-                            <i class="fas fa-arrow-right ms-1"></i>
-                            {{ category.parent.title }}
-                        </a>
-                    </div>
-                </div>
-            {% endif %}
+                        {% if category %}
 
-            {% for child in category.children.all %}
-                <div class="Goodup-single-drp small">
-                    <div class="btn-group">
-                        <a href="{% url 'ad:iran-category-landing' category_slug=child.slug %}"
-                           class="btn btn-secondary">
-                            {{ child.title }}
-                        </a>
-                    </div>
-                </div>
-            {% endfor %}
+                            {% if category.parent %}
+                                {% cat_url category.parent.slug as parent_url %}
+                                <div class="Goodup-single-drp small"><div class="btn-group">
+                                    <a href="{{ parent_url }}" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-right ms-1"></i> {{ category.parent.title }}
+                                    </a>
+                                </div></div>
+                            {% endif %}
 
-        {% else %}
-            {# ─── دسته برگه → خواهر و برادرها رو نشون بده ─── #}
-            {% if category.parent %}
-                {% for sibling in category.parent.children.all %}
-                    <div class="Goodup-single-drp small">
-                        <div class="btn-group">
-                            <a href="{% url 'ad:iran-category-landing' category_slug=sibling.slug %}"
-                               class="btn {% if category.slug == sibling.slug %}theme-bg text-light{% else %}btn-secondary{% endif %}">
-                                {{ sibling.title }}
-                            </a>
-                        </div>
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endif %}
+                            {% cat_url category.slug as current_url %}
+                            <div class="Goodup-single-drp small"><div class="btn-group">
+                                <a href="{{ current_url }}" class="btn theme-bg text-light">{{ category.title }}</a>
+                            </div></div>
 
-    {% else %}
-        {# ─── بدون دسته → dropdown های والدها ─── #}
-        {% for parent in parent_categories %}
-            {% with children=parent.children.all %}
-                {% if children %}
-                    <div class="Goodup-single-drp small">
-                        <div class="btn-group">
-                            <button type="button"
-                                    class="btn btn-secondary dropdown-toggle"
-                                    data-bs-toggle="dropdown"
-                                    aria-expanded="false">
-                                {{ parent.title }}
-                            </button>
-                            <ul class="dropdown-menu">
-                                {% for child in children %}
-                                    <li>
-                                        <a class="dropdown-item"
-                                           href="{% url 'ad:iran-category-landing' category_slug=child.slug %}">
+                            {% for child in category.children.all %}
+                                {% cat_url child.slug as child_url %}
+                                <div class="Goodup-single-drp small"><div class="btn-group">
+                                    {% if child.children.all %}
+                                        <button type="button" class="btn btn-secondary cat-dd-toggle">
                                             {{ child.title }}
-                                            {% if child.children.all %}
-                                                <i class="fas fa-chevron-left ms-auto" style="font-size:9px;opacity:.4;"></i>
-                                            {% endif %}
-                                        </a>
-                                    </li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-                {% endif %}
-            {% endwith %}
-        {% endfor %}
-    {% endif %}
+                                            <i class="fas fa-chevron-down ms-1" style="font-size:10px"></i>
+                                        </button>
+                                        <ul class="cat-dd-menu" hidden>
+                                            <li><a href="{{ child_url }}">همه‌ی {{ child.title }}</a></li>
+                                            {% for sub in child.children.all %}
+                                                {% cat_url sub.slug as sub_url %}
+                                                <li><a href="{{ sub_url }}">{{ sub.title }}</a></li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% else %}
+                                        <a href="{{ child_url }}" class="btn btn-secondary">{{ child.title }}</a>
+                                    {% endif %}
+                                </div></div>
+                            {% endfor %}
 
-</div>
+                            {% if not category.children.all and category.parent %}
+                                {% for sibling in category.parent.children.all %}
+                                    {% if sibling.slug != category.slug %}
+                                        {% cat_url sibling.slug as sib_url %}
+                                        <div class="Goodup-single-drp small"><div class="btn-group">
+                                            <a href="{{ sib_url }}" class="btn btn-secondary">{{ sibling.title }}</a>
+                                        </div></div>
+                                    {% endif %}
+                                {% endfor %}
+                            {% endif %}
+
+                        {% else %}
+
+                            {% for parent in parent_categories %}
+                                {% cat_url parent.slug as parent_url %}
+                                {% with children=parent.children.all %}
+                                    <div class="Goodup-single-drp small"><div class="btn-group">
+                                        {% if children %}
+                                            <button type="button" class="btn btn-secondary cat-dd-toggle">
+                                                {{ parent.title }}
+                                                <i class="fas fa-chevron-down ms-1" style="font-size:10px"></i>
+                                            </button>
+                                            <ul class="cat-dd-menu" hidden>
+                                                <li><a href="{{ parent_url }}">همه‌ی {{ parent.title }}</a></li>
+                                                {% for child in children %}
+                                                    {% cat_url child.slug as child_url %}
+                                                    <li><a href="{{ child_url }}">{{ child.title }}</a></li>
+                                                {% endfor %}
+                                            </ul>
+                                        {% else %}
+                                            <a href="{{ parent_url }}" class="btn btn-secondary">{{ parent.title }}</a>
+                                        {% endif %}
+                                    </div></div>
+                                {% endwith %}
+                            {% endfor %}
+
+                        {% endif %}
+
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <div class="clearfix"></div>
+
+    {# آدرس پاک‌کردن فیلتر: شهر و دسته می‌مانند، فقط فیلترها حذف می‌شوند #}
+    {% cat_url category.slug as clear_url %}
 
     <section class="gray py-5">
         <div class="container">
@@ -548,36 +628,30 @@
                             class="filter-toggle-mobile"
                             data-bs-toggle="collapse"
                             data-bs-target="#filterCollapse"
-                            aria-expanded="{% if request.GET %}true{% else %}false{% endif %}"
+                            aria-expanded="{% if has_filters %}true{% else %}false{% endif %}"
                             aria-controls="filterCollapse">
-                    <span class="ftm-left">
-                        <i class="fas fa-sliders-h"></i>
-                        <span>فیلترها</span>
-                    </span>
-                        {% if request.GET %}
-                            <span class="ftm-badge">
-                            <i class="fas fa-check"></i>
-                            فعال
+                        <span class="ftm-left">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>فیلترها</span>
                         </span>
+                        {% if has_filters %}
+                            <span class="ftm-badge"><i class="fas fa-check"></i> فعال</span>
                         {% else %}
                             <i class="fas fa-chevron-down ftm-arrow"></i>
                         {% endif %}
                     </button>
 
-                    <div class="collapse d-lg-block {% if request.GET %}show{% endif %}" id="filterCollapse">
+                    <div class="collapse d-lg-block {% if has_filters %}show{% endif %}" id="filterCollapse">
                         <div class="filter-card">
 
                             <div class="filter-card-head">
                                 <div class="fch-title">
-                                <span class="fch-icon">
-                                    <i class="fas fa-sliders-h"></i>
-                                </span>
+                                    <span class="fch-icon"><i class="fas fa-sliders-h"></i></span>
                                     <span>فیلتر جستجو</span>
                                 </div>
-                                {% if request.GET %}
-                                    <a href="{{ request.path }}" class="fch-clear">
-                                        <i class="fas fa-times"></i>
-                                        پاک کردن
+                                {% if has_filters %}
+                                    <a href="{{ clear_url }}" class="fch-clear">
+                                        <i class="fas fa-times"></i> پاک کردن
                                     </a>
                                 {% endif %}
                             </div>
@@ -598,6 +672,7 @@
                             <nav aria-label="breadcrumb">
                                 <ol class="breadcrumb mb-1 small">
                                     <li class="breadcrumb-item">
+                                        {% cat_url as root_url %}
                                         <a href="{% url 'ad:iran-landing' %}" class="text-decoration-none text-muted">ایران</a>
                                     </li>
                                     {% if city %}
@@ -605,6 +680,8 @@
                                             <a href="{% url 'ad:city-landing' city_slug=city.slug %}"
                                                class="text-decoration-none text-muted">{{ city.name }}</a>
                                         </li>
+                                    {% elif selected_cities|length > 1 %}
+                                        <li class="breadcrumb-item text-muted">{{ selected_cities|length }} شهر</li>
                                     {% endif %}
                                     {% if category %}
                                         <li class="breadcrumb-item active text-dark">{{ category.title }}</li>
@@ -614,76 +691,53 @@
                             <h1 class="ft-bold fs-5 mb-0">{{ page_title }}</h1>
                         </div>
                         <span class="badge bg-white text-dark border px-3 py-2">
-                        <i class="fas fa-list-ul ms-1" style="color:#f41b3b;"></i>
-                        {{ total_count|intcomma }} آگهی
-                    </span>
+                            <i class="fas fa-list-ul ms-1" style="color:#f41b3b;"></i>
+                            {{ total_count|intcomma }} آگهی
+                        </span>
                     </div>
 
-                    {% if ads %}
-                        <div class="row gx-3 gy-3">
-                            {% for ad in ads %}
-                                <div class="col-xl-4 col-lg-4 col-md-6 col-12">
-                                    {% include 'ad/components/ad_card.html' %}
-                                </div>
-                            {% endfor %}
-                        </div>
+                    <div class="row gx-3 gy-3" id="ad-list"
+                         data-next-page="{% if page_obj.has_next %}{{ page_obj.next_page_number }}{% endif %}">
 
-                        {% if page_obj.has_other_pages %}
-                            <div class="row mt-4">
-                                <div class="col-12">
-                                    <ul class="pagination justify-content-center mb-0 flex-wrap">
-                                        {% if page_obj.has_previous %}
-                                            <li class="page-item">
-                                                <a class="page-link"
-                                                   href="?
-                                                           {% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}">
-                                                    <i class="fas fa-arrow-circle-right"></i>
-                                                </a>
-                                            </li>
-                                        {% endif %}
+                        {% include 'ad/components/ad_list_items.html' %}
 
-                                        {% for num in page_obj.paginator.page_range %}
-                                            {% if num == page_obj.number %}
-                                                <li class="page-item active">
-                                                    <span class="page-link"
-                                                          style="background:#f41b3b;border-color:#f41b3b;">{{ num }}</span>
-                                                </li>
-                                            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
-                                                <li class="page-item">
-                                                    <a class="page-link"
-                                                       href="?
-                                                               {% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}page={{ num }}">{{ num }}</a>
-                                                </li>
-                                            {% endif %}
-                                        {% endfor %}
-
-                                        {% if page_obj.has_next %}
-                                            <li class="page-item">
-                                                <a class="page-link"
-                                                   href="?
-                                                           {% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}">
-                                                    <i class="fas fa-arrow-circle-left"></i>
-                                                </a>
-                                            </li>
-                                        {% endif %}
-                                    </ul>
+                        {% if not ads %}
+                            <div class="col-12">
+                                <div class="bg-white rounded text-center py-5">
+                                    <i class="fas fa-search fs-1 text-muted mb-3 d-block opacity-50"></i>
+                                    <h5 class="ft-medium">آگهی‌ای یافت نشد</h5>
+                                    <p class="text-muted small mb-3">فیلترها را تغییر دهید یا بعداً دوباره سر بزنید.</p>
+                                    {% if has_filters %}
+                                        <a href="{{ clear_url }}" class="btn btn-sm text-light" style="background:#f41b3b;">
+                                            <i class="fas fa-times ms-1"></i> حذف فیلترها
+                                        </a>
+                                    {% endif %}
                                 </div>
                             </div>
                         {% endif %}
+                    </div>
 
-                    {% else %}
-                        <div class="bg-white rounded text-center py-5">
-                            <i class="fas fa-search fs-1 text-muted mb-3 d-block opacity-50"></i>
-                            <h5 class="ft-medium">آگهی‌ای یافت نشد</h5>
-                            <p class="text-muted small mb-3">فیلترها را تغییر دهید یا بعداً دوباره سر بزنید.</p>
-                            {% if request.GET %}
-                                <a href="{{ request.path }}" class="btn btn-sm text-light" style="background:#f41b3b;">
-                                    <i class="fas fa-times ms-1"></i>
-                                    حذف فیلترها
-                                </a>
-                            {% endif %}
+                    {% if page_obj.has_next %}
+                        <div id="ad-sentinel" style="height:1px"></div>
+
+                        <div id="ad-error" class="ad-state" hidden>
+                            <i class="fas fa-wifi"></i>
+                            <p>دریافت آگهی‌ها با مشکل مواجه شد.</p>
+                            <button type="button" id="ad-retry" class="btn btn-sm btn-outline-secondary">تلاش مجدد</button>
                         </div>
+
+                        <noscript>
+                            <div class="text-center py-3">
+                                <a href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&amp;{% endif %}{% endfor %}page={{ page_obj.next_page_number }}"
+                                   class="btn btn-outline-secondary">صفحه بعد</a>
+                            </div>
+                        </noscript>
                     {% endif %}
+
+                    <div id="ad-end" class="ad-state" hidden>
+                        <i class="fas fa-check-circle"></i>
+                        <p>همه آگهی‌ها را دیدید</p>
+                    </div>
 
                 </div>
 
@@ -691,7 +745,12 @@
         </div>
     </section>
 
+    <button type="button" id="ad-top" class="ad-top" aria-label="بازگشت به بالا" hidden>
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
 {% endblock %}
+
 
 {% block extra_js %}
     <script src="{% static 'select2.min.js' %}"></script>
@@ -728,50 +787,202 @@
             });
         });
     </script>
-
-    <script>
+<script>
 (function () {
     var el = document.querySelector('.Goodup-all-drp');
     if (!el) return;
 
     el.addEventListener('wheel', function (e) {
-        if (e.deltaY === 0) return;
-        // فقط اگر اسکرول افقی ممکنه
-        if (el.scrollWidth <= el.clientWidth) return;
-
+        if (e.deltaY === 0 || el.scrollWidth <= el.clientWidth) return;
         e.preventDefault();
         el.scrollLeft += e.deltaY;
-    }, { passive: false });
+    }, {passive: false});
 
-    // کشیدن با ماوس
-    var isDown = false;
-    var startX = 0;
-    var scrollLeftStart = 0;
+    var isDown = false, moved = false, startX = 0, scrollLeftStart = 0;
 
     el.addEventListener('mousedown', function (e) {
-        isDown = true;
+        isDown = true; moved = false;
         startX = e.pageX - el.offsetLeft;
         scrollLeftStart = el.scrollLeft;
-        el.style.cursor = 'grabbing';
     });
-
-    el.addEventListener('mouseleave', function () {
-        isDown = false;
-        el.style.cursor = '';
-    });
-
-    el.addEventListener('mouseup', function () {
-        isDown = false;
-        el.style.cursor = '';
-    });
-
+    function stop() { isDown = false; el.style.cursor = ''; }
+    el.addEventListener('mouseleave', stop);
+    el.addEventListener('mouseup', stop);
     el.addEventListener('mousemove', function (e) {
         if (!isDown) return;
-        e.preventDefault();
         var x = e.pageX - el.offsetLeft;
-        var walk = (x - startX) * 1.5;
-        el.scrollLeft = scrollLeftStart - walk;
+        if (Math.abs(x - startX) > 5) moved = true;
+        if (!moved) return;
+        e.preventDefault();
+        el.style.cursor = 'grabbing';
+        el.scrollLeft = scrollLeftStart - (x - startX) * 1.5;
     });
+    el.addEventListener('click', function (e) {
+        if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
 })();
 </script>
+
+<script>
+(function () {
+    var open = null;
+
+    function close() {
+        if (open) { open.hidden = true; open = null; }
+    }
+
+    document.querySelectorAll('.cat-dd-toggle').forEach(function (btn) {
+        var menu = btn.parentElement.querySelector('.cat-dd-menu');
+        if (!menu) return;
+        document.body.appendChild(menu);
+
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (open === menu) return close();
+            close();
+            var r = btn.getBoundingClientRect();
+            menu.hidden = false;
+            var w = menu.offsetWidth;
+            var left = Math.min(Math.max(8, r.right - w), window.innerWidth - w - 8);
+            menu.style.top = (r.bottom + 4) + 'px';
+            menu.style.left = left + 'px';
+            open = menu;
+        });
+    });
+
+    document.addEventListener('click', function (e) {
+        if (open && !open.contains(e.target)) close();
+    });
+    window.addEventListener('resize', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    var bar = document.querySelector('.Goodup-all-drp');
+    if (bar) bar.addEventListener('scroll', close, {passive: true});
+})();
+</script>
+
+
+    <script>
+        (function () {
+            const list = document.getElementById('ad-list');
+            const sentinel = document.getElementById('ad-sentinel');
+            const errorBox = document.getElementById('ad-error');
+            const retryBtn = document.getElementById('ad-retry');
+            const endBox = document.getElementById('ad-end');
+            const topBtn = document.getElementById('ad-top');
+
+            // ── دکمه بازگشت به بالا ──
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(() => {
+                    topBtn.hidden = false;
+                    topBtn.classList.toggle('show', window.scrollY > 800);
+                    ticking = false;
+                });
+            }, {passive: true});
+            topBtn.addEventListener('click', () =>
+                window.scrollTo({top: 0, behavior: 'smooth'}));
+
+            if (!list) return;
+
+            let nextPage = list.dataset.nextPage;
+            let loading = false;
+            let loadedMore = false;
+
+            // ── اسکلت ──
+            const SKELETON_COUNT = 4;
+
+            function addSkeletons() {
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < SKELETON_COUNT; i++) {
+                    const col = document.createElement('div');
+                    col.className = 'col-xl-4 col-lg-4 col-md-6 col-12 ad-skel-col';
+                    col.innerHTML =
+                        '<div class="ad-skel">' +
+                            '<div class="ad-skel-img"></div>' +
+                            '<div class="ad-skel-body">' +
+                                '<div class="ad-skel-line"></div>' +
+                                '<div class="ad-skel-line w-75"></div>' +
+                                '<div class="ad-skel-line w-40"></div>' +
+                            '</div>' +
+                        '</div>';
+                    frag.appendChild(col);
+                }
+                list.appendChild(frag);
+            }
+
+            function removeSkeletons() {
+                list.querySelectorAll('.ad-skel-col').forEach(el => el.remove());
+            }
+
+            function finish() {
+                observer.disconnect();
+                if (sentinel) sentinel.remove();
+                errorBox.hidden = true;
+                if (loadedMore) endBox.hidden = false;
+            }
+
+            async function loadMore() {
+                if (loading || !nextPage) return;
+                loading = true;
+                errorBox.hidden = true;
+                addSkeletons();
+
+                try {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('page', nextPage);
+
+                    const res = await fetch(url, {
+                        headers: {'X-Requested-With': 'XMLHttpRequest'}
+                    });
+                    if (!res.ok) throw new Error(res.status);
+
+                    const tmp = document.createElement('div');
+                    tmp.innerHTML = await res.text();
+
+                    removeSkeletons();
+                    Array.from(tmp.children).forEach((el, i) => {
+                        el.classList.add('ad-fade');
+                        el.style.setProperty('--i', i);
+                    });
+                    list.append(...tmp.children);
+
+                    loadedMore = true;
+                    nextPage = res.headers.get('X-Has-Next') === '1'
+                        ? String(Number(nextPage) + 1) : '';
+                } catch (e) {
+                    console.error(e);
+                    removeSkeletons();
+                    errorBox.hidden = false;
+                    loading = false;
+                    observer.disconnect();
+                    return;
+                }
+
+                loading = false;
+                if (!nextPage) {
+                    finish();
+                } else {
+                    observer.unobserve(sentinel);
+                    observer.observe(sentinel);
+                }
+            }
+
+            const observer = new IntersectionObserver(entries => {
+                if (entries[0].isIntersecting) loadMore();
+            }, {rootMargin: '700px 0px'});
+
+            if (sentinel && nextPage) {
+                observer.observe(sentinel);
+                retryBtn.addEventListener('click', () => {
+                    errorBox.hidden = true;
+                    observer.observe(sentinel);
+                    loadMore();
+                });
+            } else {
+                endBox.hidden = loadedMore ? false : true;
+            }
+        })();
+    </script>
 {% endblock %}

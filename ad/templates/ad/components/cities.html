@@ -1,0 +1,243 @@
+<!-- ======================= Explore By Location ======================== -->
+
+<style>
+    :root {
+        --brand: #2563eb;
+        --card-radius: 18px;
+        --shadow-sm: 0 4px 14px rgba(0, 0, 0, .06);
+        --shadow-md: 0 10px 30px rgba(37, 99, 235, .18);
+    }
+
+    /* ===== کارت شهر ===== */
+    .city-card {
+        display: block;
+        position: relative;
+        border-radius: var(--card-radius);
+        overflow: hidden;
+        background: #fff;
+        box-shadow: var(--shadow-sm);
+        transition: transform .35s ease, box-shadow .35s ease;
+        text-decoration: none;
+    }
+
+    .city-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-md);
+        text-decoration: none;
+    }
+
+    .city-card-img {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+    }
+
+    .city-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .6s ease;
+        display: block;
+    }
+
+    .city-card:hover .city-card-img img {
+        transform: scale(1.1);
+    }
+
+    .city-card-img::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, 0) 55%);
+        pointer-events: none;
+    }
+
+    .city-card-body {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 18px;
+        background: #fff;
+    }
+
+    .city-card-name {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0;
+    }
+
+    .city-card-arrow {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #eff6ff;
+        color: var(--brand);
+        font-size: .9rem;
+        transition: background .3s, color .3s, transform .3s;
+    }
+
+    .city-card:hover .city-card-arrow {
+        background: var(--brand);
+        color: #fff;
+        transform: translateX(-4px);
+    }
+
+    /* ===== Slick ===== */
+    .city-slider .slick-slide {
+        padding: 0 8px;
+        box-sizing: border-box;
+    }
+
+    .city-slider .slick-list {
+        margin: 0 -8px;
+        padding: 10px 0 !important;
+    }
+
+    .city-slider .slick-prev,
+    .city-slider .slick-next {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, .1);
+        z-index: 5;
+        top: 42%;
+        transition: background .25s;
+    }
+
+    .city-slider .slick-prev:hover,
+    .city-slider .slick-next:hover {
+        background: var(--brand);
+    }
+
+    .city-slider .slick-prev::before,
+    .city-slider .slick-next::before {
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        color: #0f172a;
+        font-size: 1rem;
+        opacity: 1;
+    }
+
+    .city-slider .slick-prev::before {
+        content: "\f105";
+    }
+
+    /* fa-angle-right */
+    .city-slider .slick-next::before {
+        content: "\f104";
+    }
+
+    /* fa-angle-left  */
+    .city-slider .slick-prev:hover::before,
+    .city-slider .slick-next:hover::before {
+        color: #fff;
+    }
+
+    .city-slider .slick-prev {
+        right: -10px;
+        left: auto;
+    }
+
+    .city-slider .slick-next {
+        left: -10px;
+        right: auto;
+    }
+
+    .city-slider .slick-dots {
+        bottom: -35px;
+    }
+
+    .city-slider .slick-dots li button::before {
+        color: #94a3b8;
+        font-size: 9px;
+    }
+
+    .city-slider .slick-dots li.slick-active button::before {
+        color: var(--brand);
+    }
+
+    @media (max-width: 767px) {
+        .city-slider .slick-prev,
+        .city-slider .slick-next {
+            display: none !important;
+        }
+    }
+</style>
+<div class="container">
+    <div class="city-slider">
+
+        <div class="city-card-wrap">
+            <a href="/city/tehran-tehran/" class="city-card">
+                <div class="city-card-img">
+                    <img src="{% static 'tehran.webp' %}" alt="تهران">
+                </div>
+                <div class="city-card-body">
+                    <h4 class="city-card-name">تهران</h4>
+                    <span class="city-card-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+                </div>
+            </a>
+        </div>
+
+        <div class="city-card-wrap">
+            <a href="/city/isfahan-isfahan/" class="city-card">
+                <div class="city-card-img">
+                    <img src="{% static 'isfahan.webp' %}" alt="اصفهان">
+                </div>
+                <div class="city-card-body">
+                    <h4 class="city-card-name">اصفهان</h4>
+                    <span class="city-card-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+                </div>
+            </a>
+        </div>
+
+        <div class="city-card-wrap">
+            <a href="/city/shiraz-fars/" class="city-card">
+                <div class="city-card-img">
+                    <img src="{% static 'shiraz.webp' %}" alt="شیراز">
+                </div>
+                <div class="city-card-body">
+                    <h4 class="city-card-name">شیراز</h4>
+                    <span class="city-card-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+                </div>
+            </a>
+        </div>
+
+        <div class="city-card-wrap">
+            <a href="/city/ahvaz-khuzestan/" class="city-card">
+                <div class="city-card-img">
+                    <img src="{% static 'ahvaz.webp' %}" alt="اهواز">
+                </div>
+                <div class="city-card-body">
+                    <h4 class="city-card-name">اهواز</h4>
+                    <span class="city-card-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.city-slider').slick({
+            rtl: true,
+            slidesToShow: 4,
+            slidesToScroll: 1,
+            infinite: false,
+            arrows: true,
+            dots: true,
+            speed: 500,
+            responsive: [
+                {breakpoint: 1200, settings: {slidesToShow: 4}},
+                {breakpoint: 992, settings: {slidesToShow: 3}},
+                {breakpoint: 768, settings: {slidesToShow: 2}},
+                {breakpoint: 480, settings: {slidesToShow: 1}}
+            ]
+        });
+    });
+</script>
+<!-- ======================= Explore By Location ======================== -->

@@ -421,57 +421,6 @@
 {% endblock %}
 
 {% block content %}
-    <!-- ======================= Home Banner ======================== -->
-    {#    <div class="home-banner home-7">#}
-    {#        <div class="container">#}
-    {#            <div class="row align-items-center justify-content-between">#}
-    {#                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">#}
-    {#                    <div class="pe-3">#}
-    {#                        <div class="banner_caption text-right">#}
-    {#                            <h1 class="banner_title ft-normal mb-1">دسترسی آسان به <span class="theme-cl">#}
-    {#                                آگهی ها#}
-    {#                            </span>#}
-    {#                            </h1>#}
-    {#                            <p class="fs-lg fw-light">#}
-    {#                                جستجوی تمام آگهی ها در هر شهر#}
-    {#                            </p>#}
-    {#                        </div>#}
-    {#                        <form class="main-search-wrap fl-wrap one-column mb-5">#}
-    {#                            <div class="main-search-item">#}
-    {#                                <span class="search-tag">آگهی</span>#}
-    {#                                <input type="text" class="form-control radius" placeholder="جستجو">#}
-    {#                            </div>#}
-    {#                            <div class="main-search-button">#}
-    {#                                <button class="btn full-width theme-bg text-white" type="button">جستجو<i#}
-    {#                                        class="fas fa-search"></i></button>#}
-    {#                            </div>#}
-    {#                        </form>#}
-    {#                        <div class="Goodup-bnr-cats dark rounded">#}
-    {#                            <ul>#}
-    {#                                <li>محبوب:</li>#}
-    {#                                <li><a href="half-map-search-1.html">خانه</a></li>#}
-    {#                                <li><a href="half-map-search-1.html">خودرو</a></li>#}
-    {#                                <li><a href="half-map-search-1.html">موبایل</a></li>#}
-    {#                                <li><a href="half-map-search-1.html">صندلی</a></li>#}
-    {#                            </ul>#}
-    {#                        </div>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {#                <div class="col-xl-4 col-lg-5 col-md-12 col-sm-12 col-12">#}
-    {#                    <div class="imgSlide">#}
-    {#                        <div class="singleSlide"><img src="{% static 'listingaccessAIwars.webp' %}" class="img"#}
-    {#                                                      alt="Img Slide">#}
-    {#                        </div>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {#            </div>#}
-    {#        </div>#}
-    {#        <div class="blockWrap">#}
-    {#            <div class="block"></div>#}
-    {#            <div class="block2"></div>#}
-    {#        </div>#}
-    {#    </div>#}
-
     {% include 'ad/index/header.html' %}
     <!-- ======================= Home Banner ======================== -->
 
@@ -481,7 +430,7 @@
 
 
     <!-- ====================== Start Offers ========================= -->
-    <section class="banners-section pt-4 pb-0">
+    <section class="banners-section pt-4 pb-4">
         <div class="container">
             {% if banners %}
                 <div class="banners-grid">
@@ -608,223 +557,7 @@
     </style>
     <!-- ====================== End Offers ========================= -->
 
-
-    <!-- ======================= All Listing ======================== -->
-    <section class="space">
-        <div class="container">
-
-            <div class="row justify-content-center">
-                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
-                    <div class="sec_title position-relative text-center mb-5">
-                        <h6 class="text-muted mb-0">آگهی های جدید</h6>
-                        <h4 class="ft-bold">آگهی های تایید شده <span class="theme-cl"> امروز</span></h4>
-                    </div>
-                </div>
-            </div>
-
-            <!-- row -->
-            <div class="row g-3 justify-content-center">
-
-                {% for ad in ads %}
-                    <div class="col-xl-3 col-lg-4 col-md-6 col-12">
-                        {% include 'ad/components/ad_card.html' %}
-                    </div>
-                {% empty %}
-                    <div class="col-12">
-                        <div class="ad-list-empty">
-                            <i class="fas fa-search"></i>
-                            <h4>آگهی‌ای یافت نشد</h4>
-                            <p>فیلترها را تغییر دهید یا بعداً دوباره سر بزنید.</p>
-                        </div>
-                    </div>
-                {% endfor %}
-
-            </div>
-            <!-- /row -->
-
-        </div>
-    </section>
-    <!-- ======================= All Listings ======================== -->
-
-
     <!-- ======================= Listing Categories ======================== -->
-    {#    <section class="space gray">#}
-    {#        <div class="container">#}
-    {##}
-    {#            <div class="row justify-content-center">#}
-    {#                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">#}
-    {#                    <div class="sec_title position-relative text-center mb-5">#}
-    {#                        <h6 class="mb-0 theme-cl">دسته بندی های محبوب</h6>#}
-    {#                        <h4 class="ft-bold">انتخاب دسته بندی انتخابی شما</h4>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {#            </div>#}
-    {##}
-    {#            <!-- row -->#}
-    {#            <div class="row align-items-center">#}
-    {##}
-    {#                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">#}
-    {#                    <div class="cats-wrap text-center">#}
-    {#                        <a href="half-map-search-2.html" class="Goodup-catg-wrap">#}
-    {#                            <div class="Goodup-catg-city">07 شهر</div>#}
-    {#                            <div class="Goodup-catg-icon"><i class="fas fa-stethoscope"></i></div>#}
-    {#                            <div class="Goodup-catg-caption">#}
-    {#                                <h4 class="fs-md mb-0 ft-medium m-catrio">بیمارستان</h4>#}
-    {#                                <span class="text-muted">607 آگهی</span>#}
-    {#                            </div>#}
-    {#                        </a>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {##}
-    {#                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">#}
-    {#                    <div class="cats-wrap text-center">#}
-    {#                        <a href="listing-search-v1.html" class="Goodup-catg-wrap">#}
-    {#                            <div class="Goodup-catg-city">17 شهر</div>#}
-    {#                            <div class="Goodup-catg-icon"><i class="fas fa-building"></i></div>#}
-    {#                            <div class="Goodup-catg-caption">#}
-    {#                                <h4 class="fs-md mb-0 ft-medium m-catrio">بانک</h4>#}
-    {#                                <span class="text-muted">76 آگهی</span>#}
-    {#                            </div>#}
-    {#                        </a>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {##}
-    {#                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">#}
-    {#                    <div class="cats-wrap text-center">#}
-    {#                        <a href="listing-search-v1.html" class="Goodup-catg-wrap">#}
-    {#                            <div class="Goodup-catg-city">19 شهر</div>#}
-    {#                            <div class="Goodup-catg-icon"><i class="fas fa-shopping-basket"></i></div>#}
-    {#                            <div class="Goodup-catg-caption">#}
-    {#                                <h4 class="fs-md mb-0 ft-medium m-catrio">مراکز خرید</h4>#}
-    {#                                <span class="text-muted">112 آگهی</span>#}
-    {#                            </div>#}
-    {#                        </a>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {##}
-    {#                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">#}
-    {#                    <div class="cats-wrap text-center">#}
-    {#                        <a href="listing-search-v1.html" class="Goodup-catg-wrap">#}
-    {#                            <div class="Goodup-catg-city">32 شهر</div>#}
-    {#                            <div class="Goodup-catg-icon"><i class="fas fa-screwdriver"></i></div>#}
-    {#                            <div class="Goodup-catg-caption">#}
-    {#                                <h4 class="fs-md mb-0 ft-medium m-catrio">خدمات خانگی</h4>#}
-    {#                                <span class="text-muted">322 آگهی</span>#}
-    {#                            </div>#}
-    {#                        </a>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {##}
-    {#                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">#}
-    {#                    <div class="cats-wrap text-center">#}
-    {#                        <a href="listing-search-v1.html" class="Goodup-catg-wrap">#}
-    {#                            <div class="Goodup-catg-city">27 شهر</div>#}
-    {#                            <div class="Goodup-catg-icon"><i class="fas fa-basketball-ball"></i></div>#}
-    {#                            <div class="Goodup-catg-caption">#}
-    {#                                <h4 class="fs-md mb-0 ft-medium m-catrio">باشگاه</h4>#}
-    {#                                <span class="text-muted">161 آگهی</span>#}
-    {#                            </div>#}
-    {#                        </a>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {##}
-    {#                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">#}
-    {#                    <div class="cats-wrap text-center">#}
-    {#                        <a href="listing-search-v1.html" class="Goodup-catg-wrap">#}
-    {#                            <div class="Goodup-catg-city">26 شهر</div>#}
-    {#                            <div class="Goodup-catg-icon"><i class="fas fa-utensils"></i></div>#}
-    {#                            <div class="Goodup-catg-caption">#}
-    {#                                <h4 class="fs-md mb-0 ft-medium m-catrio">رستوران</h4>#}
-    {#                                <span class="text-muted">172 آگهی</span>#}
-    {#                            </div>#}
-    {#                        </a>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {##}
-    {#                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">#}
-    {#                    <div class="cats-wrap text-center">#}
-    {#                        <a href="listing-search-v1.html" class="Goodup-catg-wrap">#}
-    {#                            <div class="Goodup-catg-city">10 شهر</div>#}
-    {#                            <div class="Goodup-catg-icon"><i class="fas fa-book-open"></i></div>#}
-    {#                            <div class="Goodup-catg-caption">#}
-    {#                                <h4 class="fs-md mb-0 ft-medium m-catrio">آموزشگاه</h4>#}
-    {#                                <span class="text-muted">144 آگهی</span>#}
-    {#                            </div>#}
-    {#                        </a>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {##}
-    {#                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">#}
-    {#                    <div class="cats-wrap text-center">#}
-    {#                        <a href="listing-search-v1.html" class="Goodup-catg-wrap">#}
-    {#                            <div class="Goodup-catg-city">24 شهر</div>#}
-    {#                            <div class="Goodup-catg-icon"><i class="fas fa-house-damage"></i></div>#}
-    {#                            <div class="Goodup-catg-caption">#}
-    {#                                <h4 class="fs-md mb-0 ft-medium m-catrio">املاک</h4>#}
-    {#                                <span class="text-muted">210 آگهی</span>#}
-    {#                            </div>#}
-    {#                        </a>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {##}
-    {#                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">#}
-    {#                    <div class="cats-wrap text-center">#}
-    {#                        <a href="listing-search-v1.html" class="Goodup-catg-wrap">#}
-    {#                            <div class="Goodup-catg-city">18 شهر</div>#}
-    {#                            <div class="Goodup-catg-icon"><i class="fas fa-wine-glass"></i></div>#}
-    {#                            <div class="Goodup-catg-caption">#}
-    {#                                <h4 class="fs-md mb-0 ft-medium m-catrio">کافی شاپ</h4>#}
-    {#                                <span class="text-muted">241 آگهی</span>#}
-    {#                            </div>#}
-    {#                        </a>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {##}
-    {#                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">#}
-    {#                    <div class="cats-wrap text-center">#}
-    {#                        <a href="listing-search-v1.html" class="Goodup-catg-wrap">#}
-    {#                            <div class="Goodup-catg-city">06 شهر</div>#}
-    {#                            <div class="Goodup-catg-icon"><i class="fas fa-car-alt"></i></div>#}
-    {#                            <div class="Goodup-catg-caption">#}
-    {#                                <h4 class="fs-md mb-0 ft-medium m-catrio">کارواش</h4>#}
-    {#                                <span class="text-muted">52 آگهی</span>#}
-    {#                            </div>#}
-    {#                        </a>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {##}
-    {#                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">#}
-    {#                    <div class="cats-wrap text-center">#}
-    {#                        <a href="listing-search-v1.html" class="Goodup-catg-wrap">#}
-    {#                            <div class="Goodup-catg-city">08 شهر</div>#}
-    {#                            <div class="Goodup-catg-icon"><i class="fas fa-pencil-ruler"></i></div>#}
-    {#                            <div class="Goodup-catg-caption">#}
-    {#                                <h4 class="fs-md mb-0 ft-medium m-catrio">هنر</h4>#}
-    {#                                <span class="text-muted">97 آگهی</span>#}
-    {#                            </div>#}
-    {#                        </a>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {##}
-    {#                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">#}
-    {#                    <div class="cats-wrap text-center">#}
-    {#                        <a href="listing-search-v1.html" class="Goodup-catg-wrap">#}
-    {#                            <div class="Goodup-catg-city">05 شهر</div>#}
-    {#                            <div class="Goodup-catg-icon"><i class="fas fa-plane"></i></div>#}
-    {#                            <div class="Goodup-catg-caption">#}
-    {#                                <h4 class="fs-md mb-0 ft-medium m-catrio">گردشگری</h4>#}
-    {#                                <span class="text-muted">42 آگهی</span>#}
-    {#                            </div>#}
-    {#                        </a>#}
-    {#                    </div>#}
-    {#                </div>#}
-    {##}
-    {#            </div>#}
-    {#            <!-- row -->#}
-    {##}
-    {#        </div>#}
-    {#    </section>#}
-
 
     <style>
         /* ══════════════════════════════════════════
@@ -1484,92 +1217,27 @@
 
     <!-- ======================= Listing Categories End ======================== -->
 
-    <!-- ======================= Explore By Location ======================== -->
-    <section class="space">
-        <div class="container">
 
-            <div class="row justify-content-center">
-                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
-                    <div class="sec_title position-relative text-center mb-5">
-                        <h6 class="theme-cl mb-0">جستجو براساس منطقه</h6>
-                        <h4 class="ft-bold">جستجوی براساس <span class="theme-cl">شهر</span></h4>
-                    </div>
+    <!-- ======================= All Listing ======================== -->
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                <div class="sec_title position-relative text-center">
+                    <h6 class="text-muted mb-0">آگهی های جدید</h6>
+                    <h4 class="ft-bold">آگهی های تایید شده <span class="theme-cl"> امروز</span></h4>
                 </div>
             </div>
-
-            <!-- row -->
-            <div class="row justify-content-center">
-                <div class="col-xl-12 col-lg-12 col-md-12">
-
-                    <div class="newlocationslider">
-
-                        <div class="single-list">
-                            <div class="Goodup-img-location-wrap">
-                                <div class="Goodup-img-location-thumb">
-                                    <a href="city/tehran/">
-                                        <img src="{% static '' %}img/l-1.png" class="img-fluid" alt="">
-                                    </a>
-                                </div>
-                                <div class="Goodup-img-location-caption">
-                                    <h4 class="fs-md mb-0 ft-medium m-catrio">تهران</h4>
-                                    <a href="city/tehran/" class="Goodup-cat-arrow"><i
-                                            class="lni lni-arrow-right-circle"></i></a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="single-list">
-                            <div class="Goodup-img-location-wrap">
-                                <div class="Goodup-img-location-thumb">
-                                    <a href="city/karaj/">
-                                        <img src="{% static '' %}img/l-2.png" class="img-fluid" alt="">
-                                    </a>
-                                </div>
-                                <div class="Goodup-img-location-caption">
-                                    <h4 class="fs-md mb-0 ft-medium m-catrio">کرج</h4>
-                                    <a href="city/shiraz/" class="Goodup-cat-arrow"><i
-                                            class="lni lni-arrow-right-circle"></i></a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="single-list">
-                            <div class="Goodup-img-location-wrap">
-                                <div class="Goodup-img-location-thumb">
-                                    <a href="city/isfahan-city/">
-                                        <img src="{% static '' %}img/l-3.png" class="img-fluid" alt="">
-                                    </a>
-                                </div>
-                                <div class="Goodup-img-location-caption">
-                                    <h4 class="fs-md mb-0 ft-medium m-catrio">اصفهان</h4>
-                                    <a href="city/isfahan-city/" class="Goodup-cat-arrow"><i
-                                            class="lni lni-arrow-right-circle"></i></a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="single-list">
-                            <div class="Goodup-img-location-wrap">
-                                <div class="Goodup-img-location-thumb">
-                                    <a href="city/shiraz/">
-                                        <img src="{% static '' %}img/l-4.png" class="img-fluid" alt="">
-                                    </a>
-                                </div>
-                                <div class="Goodup-img-location-caption">
-                                    <h4 class="fs-md mb-0 ft-medium m-catrio">شیراز</h4>
-                                    <a href="city/shiraz/" class="Goodup-cat-arrow"><i
-                                            class="lni lni-arrow-right-circle"></i></a>
-                                </div>
-                            </div>
-                        </div>
-
-
-                    </div>
-                </div>
-            </div>
-            <!-- /row -->
-
         </div>
-    </section>
-    <!-- ======================= Explore By Location ======================== -->
+        <!-- /row -->
+    </div>
+
+
+    {% include 'ad/components/ad_infinite_list.html' %}
+
+    <!-- ======================= All Listings ======================== -->
+
+
+
+
+
 {% endblock %}

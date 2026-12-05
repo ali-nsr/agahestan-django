@@ -1,0 +1,386 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="adl">
+    <div class="adl-bg" aria-hidden="true">
+        <span class="adl-blob adl-blob-1"></span>
+        <span class="adl-blob adl-blob-2"></span>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-4 col-lg-5 col-md-7 col-sm-10 col-12">
+
+                <div class="adl-card">
+                    <div class="adl-head">
+                        <div class="adl-logo">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h4 class="adl-title">ثبت نام در آگهستان</h4>
+                        <p class="adl-sub">با چند قدم ساده، حساب کاربری خود را بسازید</p>
+                    </div>
+
+                    <form action="{% url 'accounts:register' %}" method="post" class="adl-form" novalidate>
+                        {% csrf_token %}
+
+                        <div class="adl-field">
+                            <label for="adl-phone">شماره موبایل</label>
+                            <div class="adl-input">
+                                <i class="fas fa-mobile-alt"></i>
+                                <input type="text" id="adl-phone" name="phone"
+                                       placeholder="مثلاً 09121234567" inputmode="tel"
+                                       autocomplete="tel" required>
+                            </div>
+                        </div>
+
+                        <div class="adl-field">
+                            <label for="adl-password1">رمز عبور</label>
+                            <div class="adl-input">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="adl-password1" name="password1"
+                                       placeholder="رمز عبور دلخواه" autocomplete="new-password" required>
+                                <button type="button" class="adl-toggle" id="adl-toggle"
+                                        aria-label="نمایش رمز عبور">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="adl-field">
+                            <label for="adl-password2">تکرار رمز عبور</label>
+                            <div class="adl-input">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="adl-password2" name="password2"
+                                       placeholder="تکرار رمز عبور" autocomplete="new-password" required>
+                                <button type="button" class="adl-toggle" id="adl-toggle2"
+                                        aria-label="نمایش رمز عبور">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                            <p class="adl-error" id="adl-error" hidden>رمز عبور و تکرار آن یکسان نیستند.</p>
+                        </div>
+
+                        <button type="submit" class="adl-btn">
+                            <span>ثبت نام</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+
+                        <p class="adl-foot">
+                            آیا حساب کاربری دارید؟
+                            <a href="{% url 'accounts:login' %}">وارد شوید</a>
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .adl {
+        position: relative;
+        min-height: calc(100vh - 140px);
+        padding: 56px 0 72px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background: #f6f7fb;
+    }
+
+    .adl-bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .adl-blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: .55;
+    }
+
+    .adl-blob-1 {
+        width: 420px;
+        height: 420px;
+        top: -140px;
+        right: -120px;
+        background: linear-gradient(135deg, #ff6b81, #f41b3b);
+    }
+
+    .adl-blob-2 {
+        width: 380px;
+        height: 380px;
+        bottom: -160px;
+        left: -120px;
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    }
+
+    .adl .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .adl-card {
+        padding: 36px 30px 30px;
+        background: rgba(255, 255, 255, .92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid #fff;
+        border-radius: 22px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, .10), 0 2px 6px rgba(15, 23, 42, .04);
+        animation: adl-in .6s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .adl-head {
+        text-align: center;
+        margin-bottom: 26px;
+    }
+
+    .adl-logo {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 18px;
+        font-size: 24px;
+        color: #fff;
+        background: linear-gradient(135deg, #ff4d6d, #f41b3b);
+        box-shadow: 0 10px 24px rgba(244, 27, 59, .30);
+    }
+
+    .adl-title {
+        margin: 0 0 6px;
+        font-size: 20px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .adl-sub {
+        margin: 0;
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    .adl-field {
+        margin-bottom: 18px;
+    }
+
+    .adl-field label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #334155;
+    }
+
+    .adl-input {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .adl-input > i:first-child {
+        position: absolute;
+        right: 14px;
+        font-size: 14px;
+        color: #94a3b8;
+        pointer-events: none;
+        transition: color .2s ease;
+    }
+
+    .adl-input input {
+        width: 100%;
+        height: 50px;
+        padding: 0 42px 0 14px;
+        font-family: inherit;
+        font-size: 14px;
+        color: #0f172a;
+        background: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 14px;
+        outline: none;
+        transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .adl-input input::placeholder {
+        color: #aab4c3;
+    }
+
+    .adl-input input:focus {
+        background: #fff;
+        border-color: #f41b3b;
+        box-shadow: 0 0 0 4px rgba(244, 27, 59, .12);
+    }
+
+    .adl-input:focus-within > i:first-child {
+        color: #f41b3b;
+    }
+
+    .adl-toggle {
+        position: absolute;
+        left: 6px;
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: #94a3b8;
+        cursor: pointer;
+        transition: color .2s ease, background .2s ease;
+    }
+
+    .adl-toggle:hover {
+        color: #f41b3b;
+        background: #fff1f3;
+    }
+
+    .adl-btn {
+        width: 100%;
+        height: 52px;
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 800;
+        color: #fff;
+        background: linear-gradient(135deg, #ff4d6d, #f41b3b);
+        border: 0;
+        border-radius: 14px;
+        cursor: pointer;
+        box-shadow: 0 12px 24px rgba(244, 27, 59, .28);
+        transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+
+    .adl-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 30px rgba(244, 27, 59, .34);
+        filter: brightness(1.03);
+    }
+
+    .adl-btn:active {
+        transform: translateY(0);
+    }
+
+    .adl-btn i {
+        font-size: 13px;
+        transition: transform .2s ease;
+    }
+
+    .adl-btn:hover i {
+        transform: translateX(-3px);
+    }
+
+    .adl-foot {
+        margin: 22px 0 0;
+        text-align: center;
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    .adl-foot a {
+        font-weight: 800;
+        color: #f41b3b;
+        text-decoration: none;
+    }
+
+    .adl-foot a:hover {
+        text-decoration: underline;
+    }
+
+    .adl-error {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: #e11d48;
+    }
+
+    .adl-error[hidden] {
+        display: none;
+    }
+
+    @keyframes adl-in {
+        from {
+            opacity: 0;
+            transform: translateY(16px) scale(.98);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .adl {
+            padding: 32px 0 48px;
+        }
+
+        .adl-card {
+            padding: 28px 20px 24px;
+            border-radius: 18px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .adl-card {
+            animation: none;
+        }
+
+        .adl-btn,
+        .adl-btn i {
+            transition: none;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        var form = document.querySelector('.adl-form');
+        var pass = document.getElementById('adl-password1');
+        var pass2 = document.getElementById('adl-password2');
+        var err = document.getElementById('adl-error');
+
+        function bindToggle(btnId, input) {
+            var btn = document.getElementById(btnId);
+            if (!btn || !input) return;
+            btn.addEventListener('click', function () {
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.setAttribute('aria-label', show ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور');
+                btn.innerHTML = show ? '<i class="far fa-eye-slash"></i>' : '<i class="far fa-eye"></i>';
+            });
+        }
+
+        bindToggle('adl-toggle', pass);
+        bindToggle('adl-toggle2', pass2);
+
+        if (form && pass && pass2) {
+            function check() {
+                var mismatch = pass2.value !== '' && pass2.value !== pass.value;
+                if (err) err.hidden = !mismatch;
+                pass2.setCustomValidity(mismatch ? 'mismatch' : '');
+            }
+
+            pass.addEventListener('input', check);
+            pass2.addEventListener('input', check);
+
+            form.addEventListener('submit', function (e) {
+                if (pass.value !== pass2.value) {
+                    e.preventDefault();
+                    if (err) err.hidden = false;
+                    pass2.focus();
+                }
+            });
+        }
+    })();
+</script>
+{% endblock %}

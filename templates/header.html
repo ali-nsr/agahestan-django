@@ -222,28 +222,21 @@
 <div class="header header-light dark-text">
     <div class="container">
         <nav id="navigation" class="navigation navigation-landscape">
-            {#            <div class="nav-header">#}
-            {#                <a class="nav-brand" href="{% url 'ad:index' %}">#}
-            {#                    <img src="{% if setting.logo %}{{ setting.logo.url }}{% endif %}" class="logo" alt="logo"/>#}
-            {#                </a>#}
-            {#                <div class="mobile_nav">#}
-            {#                </div>#}
-            {#            </div>#}
-
 
             <div class="nav-header">
 
                 {# ═══ Mobile Top Bar ═══ #}
                 <div class="mtb d-lg-none">
                     {# ─── جستجو ─── #}
-                    <form action="" method="get" class="mtb-search">
-                        <i class="fas fa-magnifying-glass mtb-search-icon"></i>
-                        <input type="search"
-                               name="q"
-                               placeholder="جستجو در همه آگهی‌ها..."
-                               value="{{ request.GET.q|default:'' }}"
-                               autocomplete="off">
-                    </form>
+                    {#                    <form action="" method="get" class="mtb-search">#}
+                    {#                        <i class="fas fa-magnifying-glass mtb-search-icon"></i>#}
+                    {#                        <input type="search"#}
+                    {#                               name="q"#}
+                    {#                               placeholder="جستجو در همه آگهی‌ها..."#}
+                    {#                               value="{{ request.GET.q|default:'' }}"#}
+                    {#                               autocomplete="off">#}
+                    {#                    </form>#}
+                    {% include 'ad/components/search_panel.html' %}
 
                     {# ─── دکمه شهر ─── #}
                     <a href="#" data-bs-toggle="modal" data-bs-target="#citySelectModal" class="mtb-city">

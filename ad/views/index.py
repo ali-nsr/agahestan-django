@@ -19,6 +19,7 @@ def index(request):
     special_categories = Category.objects.filter(is_special=True).select_related('parent')
     main_image = Slider.objects.get_main_image()
     banners = Slider.objects.get_banners()
+    print(f'banners: {list(banners)}')
     context = {
         # 'ads': ads,
         'special_categories': special_categories,

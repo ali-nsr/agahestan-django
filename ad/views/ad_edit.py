@@ -11,7 +11,8 @@ from ..forms import (
     AdForm, build_category_form, save_category_attributes,
     validate_image, MAX_IMAGES,
 )
-from ..views import generate_thumbnail  # یا از همون فایل import کن
+# from ..views import generate_thumbnail  # یا از همون فایل import کن
+from ad.tasks import generate_thumbnail  # یا از همون فایل import کن
 
 @login_required
 def ad_edit(request, uuid):
@@ -85,8 +86,8 @@ def ad_edit(request, uuid):
                         ad.thumbnail.delete(save=False)
                     generate_thumbnail(ad, main_gallery.image)
 
-                ad.status = Ad.Status.REVIEW
-                ad.save(update_fields=['status'])
+                # ad.status = Ad.Status.REVIEW
+                # ad.save(update_fields=['status'])
 
             messages.success(request, 'آگهی با موفقیت ویرایش شد.')
             return redirect('accounts:dashboard')

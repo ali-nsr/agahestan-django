@@ -7,6 +7,7 @@ app_name = 'accounts'
 
 urlpatterns = [
     path('auth/login/', views.login, name='login'),
+    path('auth/register/', views.register, name='register'),
     path('auth/logout/', views.logout, name='logout'),
     # path('dashboard/', dashboards.dashboard, name='dashboard'),
     path('dashboard/ads/', dashboards.user_ads, name='dashboard'),

@@ -1,0 +1,8 @@
+<form action="{% url 'ad:search-ajax' %}" method="get" class="mtb-search" id="ad-search-form">
+    {% if selected_cities|length > 1 %}
+        <input type="hidden" name="cities" value="{{ selected_cities|join:',' }}">
+    {% endif %}
+    <i class="fas fa-magnifying-glass mtb-search-icon"></i>
+    <input type="search" name="q" placeholder="جستجو در همه آگهی‌ها..."
+           value="{{ request.GET.q|default:'' }}" autocomplete="off" maxlength="100">
+</form>

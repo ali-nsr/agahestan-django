@@ -2,7 +2,7 @@ from django.db import transaction
 from rest_framework import serializers
 
 from ad.models import Ad, Gallery
-from ad.tasks import update_ad_thumbnail_async
+# from ad.tasks import update_ad_thumbnail_async
 
 class GallerySerializer(serializers.ModelSerializer):
     class Meta:

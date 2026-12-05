@@ -15,34 +15,35 @@ from ad.forms import (
     AdForm, build_category_form, save_category_attributes,
     validate_image, MAX_IMAGES,
 )
+from ad.tasks import generate_thumbnail
 
 logger = logging.getLogger(__name__)
 
 
-def generate_thumbnail(ad, image_field):
-    try:
-        image_field.open('rb')
-        img = Image.open(image_field)
-        if img.mode in ('RGBA', 'LA', 'P'):
-            background = Image.new('RGB', img.size, (255, 255, 255))
-            if img.mode == 'RGBA':
-                background.paste(img, mask=img.split()[-1])
-            else:
-                background.paste(img)
-            img = background
-        elif img.mode != 'RGB':
-            img = img.convert('RGB')
-
-        thumb = ImageOps.fit(img, (200, 200), Image.LANCZOS)
-        buffer = io.BytesIO()
-        thumb.save(buffer, format='JPEG', quality=85, optimize=True)
-        buffer.seek(0)
-
-        ad.thumbnail.save(f"thumb_{ad.uuid}.jpg", ContentFile(buffer.read()), save=True)
-        buffer.close()
-        image_field.close()
-    except Exception as e:
-        logger.exception(f'Thumbnail failed for {ad.uuid}: {e}')
+# def generate_thumbnail(ad, image_field):
+#     try:
+#         image_field.open('rb')
+#         img = Image.open(image_field)
+#         if img.mode in ('RGBA', 'LA', 'P'):
+#             background = Image.new('RGB', img.size, (255, 255, 255))
+#             if img.mode == 'RGBA':
+#                 background.paste(img, mask=img.split()[-1])
+#             else:
+#                 background.paste(img)
+#             img = background
+#         elif img.mode != 'RGB':
+#             img = img.convert('RGB')
+#
+#         thumb = ImageOps.fit(img, (200, 200), Image.LANCZOS)
+#         buffer = io.BytesIO()
+#         thumb.save(buffer, format='JPEG', quality=85, optimize=True)
+#         buffer.seek(0)
+#
+#         ad.thumbnail.save(f"thumb_{ad.uuid}.jpg", ContentFile(buffer.read()), save=True)
+#         buffer.close()
+#         image_field.close()
+#     except Exception as e:
+#         logger.exception(f'Thumbnail failed for {ad.uuid}: {e}')
 
 
 @login_required
